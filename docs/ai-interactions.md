@@ -208,3 +208,12 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 **Resposta aceita/rejeitada:** Aceita — pré-insert + asserts de integridade; docs atualizados.
 **Ajuste manual:** Nenhum.
+
+---
+
+### 01/12/2026 — Contrato REST e ADR Express 5
+**Prompt:**
+> Atualizar `docs/rest-api.md` com o contrato explícito de `GET /producers/awards-interval` (campos, tipos, empate, exemplos 200 incluindo empate e vazio, 404, 500); regras `interval >= 1`, 1 vitória omitida, 3+ vitórias podem gerar vários itens, empate devolve todos, ordem não é contrato; remover `GET /movies`. Em `docs/decisions.md`, manter ADR-001 marcado como substituído e criar ADR-007 Express 5. Em `docs/stack.md`, Framework "Express 5".
+
+**Resposta aceita/rejeitada:** Aceita — contrato REST, ADR-007 e stack alinhados.
+**Ajuste manual:** Nenhum.

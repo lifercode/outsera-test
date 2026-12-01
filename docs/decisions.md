@@ -1,6 +1,7 @@
 # Registro de Decisões (ADR)
 
 ## ADR-001: Framework
+**Status:** Substituído por [ADR-007](#adr-007-express-5)
 **Decisão:** Express 4
 **Motivo:** Maturidade, documentação, nível 2 Richardson nativo
 **Alternativas:** Fastify (mais rápido, menos familiar)
@@ -38,3 +39,12 @@
 **Motivo:** testes de integração com CSV alternativo precisam de SQLite `:memory:` isolado acessível via Supertest, sem mocks e sem depender de `src/db.ts` só para criar o schema; importar `src/db.ts` instancia o singleton no load, e o teste ainda o cria vazio via `createApp`
 **Alternativas:** carregar o CSV alternativo no singleton (sem isolamento; polui estado entre suites); mockar o banco (proibido pelos requisitos)
 **Tradeoffs:** pequena superfície de factory na app/rota; contrato HTTP e `services/awards.ts` permanecem inalterados; o default de DB fica só em `createApp`
+
+## ADR-007: Express 5
+**Decisão:** Express 5 (`express@^5.3.0`)
+**Motivo:** Versão estável e default no npm; suporte oficial a Node 18+ alinhado ao runtime do projeto (Node 20+ LTS); API HTTP nível 2 Richardson sem custo de migração em projeto novo
+**Breaking changes relevantes para este app:**
+- Remoção de APIs legadas (`app.del`, `req.param`, assinaturas `res.json(obj, status)` / `res.send(status)`)
+- Respostas usam o padrão canônico `res.status(...).json(...)` — já adotado nas rotas
+**Por que não Express 4:** linha 4 em manutenção legada; projeto sem dívida de código Express 4; tipos `@types/express@^5` alinhados à dependência
+**Alternativas:** Fastify (mais rápido, menos familiar); Express 4 (legado — ver ADR-001)

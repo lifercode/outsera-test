@@ -6,7 +6,7 @@
 - `tsx` (execução de TypeScript em desenvolvimento sem passo prévio de compilação)
 
 ## Framework
-- Express
+- Express 5
 - `cors` (middleware CORS)
 
 ## Banco de dados
