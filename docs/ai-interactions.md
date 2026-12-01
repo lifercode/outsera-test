@@ -57,6 +57,15 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 ---
 
+### 01/12/2026 — Fase 4 (Lógica de intervalos em `src/intervals.ts` e testes unitários)
+**Prompt:**
+> Implementar a lógica de intervalos em `src/intervals.ts` com função pura `calculateIntervals(winners)` e `parseProducers(producers)` (separação por vírgula e `and`, remoção de espaços extras, deduplicação case-insensitive), tratando casos de borda (nenhum vencedor, produtor único, dataset vazio) e empates em `min`/`max`. Criar testes unitários cobrindo dataset real (42 vencedores), empate de intervalo, produtor único e dataset vazio. Sem endpoint HTTP por enquanto.
+
+**Resposta aceita/rejeitada:** Aceita — `src/intervals.ts`, `tests/intervals.test.ts` e documentação implementados e validados com Jest e TypeScript.
+**Ajuste manual:** Solicitado deduplicar os anos de vitória por produtor com `new Set(years)` antes de ordenar e calcular intervalos em `calculateIntervals`, evitando intervalo `0` quando um produtor vence dois filmes no mesmo ano.
+
+---
+
 ### [Data] — [Fase]
 **Prompt:** ...
 **Resposta aceita/rejeitada:** ...
