@@ -75,6 +75,24 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 ---
 
+### 01/12/2026 — Fase 5 (Express app e rota GET /producers/awards-interval)
+**Prompt:**
+> Configurar o app e implementar a rota: `src/services/awards.ts` (consulta `winner = 1`, chama `calculateIntervals`, retorna `{ min, max }`); `src/routes/producers.ts` com `GET /producers/awards-interval` e erro `500`; `src/app.ts` (Express, json, cors, rota exportada); `src/server.ts` (`loadCsv(db)` no boot + `listen` em `PORT`/`3000`); atualizar `docs/rest-api.md` e `docs/database.md`; testes de integração do endpoint contra o dataset real. Sem mock de DB e sem teste dedicado para o caminho `500`.
+
+**Resposta aceita/rejeitada:** Aceita — serviço, rota, app, server, testes de integração e docs implementados.
+**Ajuste manual:** Removido do plano o teste de resposta `500` com simulação de falha no banco; mantido apenas o `try/catch` na rota.
+
+---
+
+### 01/12/2026 — Limpeza de logs em `src/server.ts`
+**Prompt:**
+> No `src/server.ts` remove os `console.log` e `console.error`. O `app.listen` não precisa de callback com log. No catch, mantenha apenas o `process.exit(1)` sem log. E então `npm test` e `npm run build`.
+
+**Resposta aceita/rejeitada:** Aceita — logs removidos; boot silencioso com `process.exit(1)` em falha.
+**Ajuste manual:** Nenhum.
+
+---
+
 ### [Data] — [Fase]
 **Prompt:** ...
 **Resposta aceita/rejeitada:** ...

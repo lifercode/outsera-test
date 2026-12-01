@@ -16,6 +16,15 @@ npm test       # Executa testes com Jest + ts-jest (--runInBand)
 npm run lint   # Analisa arquivos .ts com ESLint
 ```
 
+## Endpoint
+```bash
+# sobe a API (carrega o CSV no boot; PORT default 3000)
+npm run dev
+
+# consulta intervalos mínimo/máximo entre prêmios consecutivos
+curl http://localhost:3000/producers/awards-interval
+```
+
 ## Desenvolvimento
 O projeto utiliza a extensão **SpecStory** (Cursor) para salvar automaticamente o histórico completo de interações com IA em `.specstory/history/`:
 - A sincronização em nuvem está desabilitada em `.vscode/settings.json` (`specstory.cloudSync.enabled: "never"`).

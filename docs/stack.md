@@ -7,6 +7,7 @@
 
 ## Framework
 - Express
+- `cors` (middleware CORS)
 
 ## Banco de dados
 - `better-sqlite3` (SQLite em memória)

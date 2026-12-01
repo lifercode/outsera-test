@@ -35,6 +35,15 @@ CREATE TABLE IF NOT EXISTS movies (
   - `winner` convertido para `1` quando o valor (após `trim().toLowerCase()`) for `"yes"`, e `0` caso contrário (vazio, `"no"`, etc.).
 - **Inserção em batch**: todas as linhas válidas são inseridas em uma única transação SQLite via `db.transaction` com prepared statement, garantindo atomicidade e performance.
 
-## Queries principais (próximas etapas)
-- Buscar todos os vencedores ordenados por ano
-- Agrupar por produtor (split de múltiplos)
+## Carga no boot (`src/server.ts`)
+- No startup, `start()` chama `await loadCsv(db)` antes de `app.listen(PORT)`.
+- Em caso de falha na carga do CSV, encerra com `process.exit(1)` (sem log no console).
+
+## Queries principais
+- Serviço `src/services/awards.ts` (`getAwardsIntervals`):
+
+```sql
+SELECT year, producers FROM movies WHERE winner = 1
+```
+
+- Os produtores múltiplos são tratados em memória por `parseProducers` / `calculateIntervals` (`src/intervals.ts`), sem agregação SQL.
