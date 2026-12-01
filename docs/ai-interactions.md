@@ -39,6 +39,15 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 ---
 
+### 01/12/2026 — Fase 2 (Setup do banco de dados SQLite in-memory)
+**Prompt:**
+> Setup do banco de dados: criar `src/db.ts` com instância SQLite in-memory (`:memory:`) usando `better-sqlite3`, schema `movies` (`id`, `year`, `title`, `studios`, `producers`, `winner`), criar tabela no boot (`CREATE TABLE IF NOT EXISTS`) e exportar `db`. Documentar justificativa em `docs/database.md`. Sem código de carga CSV ainda.
+
+**Resposta aceita/rejeitada:** Aceita com ajustes no plano antes da execução.
+**Ajuste manual:** Solicitado envolver `db.exec(CREATE TABLE...)` em `try/catch` com `throw new Error` (fail fast, sem `console.log`), exportar `closeDb()` para testes e validar a criação da tabela `movies` via consulta a `sqlite_master` além do `npm run build`.
+
+---
+
 ### [Data] — [Fase]
 **Prompt:** ...
 **Resposta aceita/rejeitada:** ...
