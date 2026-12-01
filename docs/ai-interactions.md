@@ -48,6 +48,15 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 ---
 
+### 01/12/2026 — Fase 3 (Loader de CSV em `src/csv-loader.ts`)
+**Prompt:**
+> Implementa o loader de CSV em `src/csv-loader.ts`. Lê `data/movielist.csv` (ou `CSV_PATH` se setado), faz o parse com `csv-parser` e insere em batch numa transação única via `db.transaction`. `winner` vira `1` se a coluna for `"yes"` (case-insensitive, com trim). Exporta uma função `loadCsv(db)` reutilizável pra testes com outros datasets. Normaliza strings (`trim`) em `title`/`studios`/`producers`, converte `year` pra número, ignora linhas inválidas com aviso, e trata `winner` com default `0` se vazio ou `"no"`. Atualiza `docs/database.md` e valida em runtime carregando o CSV real.
+
+**Resposta aceita/rejeitada:** Aceita com ajuste no plano antes da execução.
+**Ajuste manual:** Solicitado acumular avisos de linhas inválidas em `warnings: string[]` e retornar `{ inserted, skipped, warnings }` em `loadCsv(db, csvPath?)` em vez de usar `console.warn`, mantendo o código limpo e testável com datasets arbitrários.
+
+---
+
 ### [Data] — [Fase]
 **Prompt:** ...
 **Resposta aceita/rejeitada:** ...

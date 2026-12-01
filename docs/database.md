@@ -25,10 +25,15 @@ CREATE TABLE IF NOT EXISTS movies (
 - **Sem ORM**: queries SQL diretas reduzem dependências e mantêm o código simples e transparente.
 - **Sem migrations**: schema criado no boot via `CREATE TABLE IF NOT EXISTS`.
 
-## Carga inicial (próxima etapa)
-- Ao subir a app, ler `data/movielist.csv`
-- Parsear e inserir em batch (transação única)
-- `winner = 1` se coluna `"winner" = "yes"`
+## Carga inicial (`src/csv-loader.ts`)
+- Exporta `loadCsv(db, csvPath?)`, retornando `Promise<LoadCsvResult>` (`{ inserted, skipped, warnings }`), reutilizável no boot da aplicação e em testes com datasets alternativos.
+- **Resolução do arquivo**: utiliza o argumento `csvPath`, depois `process.env.CSV_PATH`, e por padrão `data/movielist.csv`.
+- **Parsing robusto (`csv-parser`)**:
+  - Delimitador `;` e normalização de cabeçalhos (`trim().toLowerCase()`).
+  - Normalização de strings com `trim()` em `title`, `studios` e `producers`.
+  - Conversão de `year` para número inteiro; linhas sem `year` inteiro válido ou sem `title` são ignoradas, contabilizadas em `skipped` e registradas em `warnings: string[]` (sem `console.log`/`console.warn`).
+  - `winner` convertido para `1` quando o valor (após `trim().toLowerCase()`) for `"yes"`, e `0` caso contrário (vazio, `"no"`, etc.).
+- **Inserção em batch**: todas as linhas válidas são inseridas em uma única transação SQLite via `db.transaction` com prepared statement, garantindo atomicidade e performance.
 
 ## Queries principais (próximas etapas)
 - Buscar todos os vencedores ordenados por ano
