@@ -166,3 +166,25 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 **Resposta aceita/rejeitada:** Aceita — router sem default/export morto; docs de architecture/ADR-006 atualizados.
 **Ajuste manual:** Nenhum.
+
+---
+
+### 01/12/2026 — Reorganizar `intervals.test.ts` como integração
+**Prompt:**
+> O requisito pede somente testes de integração. Reorganize `tests/intervals.test.ts` para exercitar o domínio passando pelo banco/serviço (integração), em vez de importar funções puras direto, mantendo a cobertura de empate, anos duplicados, produtor único e dataset vazio.
+>
+> Não remova a cobertura do `parseProducers`: porte via inserts + `getAwardsIntervals` (`"and"` colado, dedupe por capitalização, negativos Brand/Rand/Sand, produtores vazios). Payloads exatos sem 3+ vitórias por produtor. Anos duplicados: 2005×2 + 2010 → intervalo 5.
+
+**Resposta aceita/rejeitada:** Aceita — `tests/intervals.integration.test.ts` via `:memory:` + schema + inserts + `getAwardsIntervals`; unitário removido; docs atualizados.
+**Ajuste manual:** Nenhum.
+
+---
+
+### 01/12/2026 — Etapa 5 (casos extras em intervals.integration.test.ts)
+**Prompt:**
+> Em tests/intervals.integration.test.ts, adicione 3 testes de integração (inserts + getAwardsIntervals), sem importar funções puras e sem mudar mais nada: (1) `"and"` interno (Anderson) com espaços irregulares; (2) vírgula combinada com `"and"` nas formas `,and` e `, and`; (3) mesmo ano apenas (`2005`×2) → `{ min: [], max: [] }`. Nos casos 1 e 2, cada produtor com exatamente 2 vitórias e um único intervalo.
+>
+> Atualize a documentação para refletir os 4 casos novos: mesmo ano apenas; `"and"` interno (Anderson) com espaços irregulares; vírgula + `"and"` (`,and` e `, and`). Acrescentar em `docs/testing-strategy.md` nas linhas de Intervalo e Parse; registrar Etapa 5 em `docs/ai-interactions.md`.
+
+**Resposta aceita/rejeitada:** Aceita — testes adicionados em `tests/intervals.integration.test.ts`; docs atualizados.
+**Ajuste manual:** Nenhum.
