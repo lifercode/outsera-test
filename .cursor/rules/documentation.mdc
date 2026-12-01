@@ -1,0 +1,24 @@
+---
+description: Regra de documentação — toda mudança deve atualizar ou criar docs
+globs: "**/*"
+alwaysApply: true
+---
+
+# Regra de Documentação
+
+A cada ajuste novo implementado (feature, fix, refactor, config), DEVE-SE:
+
+1. Atualizar ou criar documentação relevante em `docs/`.
+2. Atualizar `docs/ai-interactions.md` com o prompt usado e o ajuste manual.
+3. Se a mudança afetar arquitetura, adicionar/atualizar ADR em `docs/decisions.md` ou `docs/adr/`.
+4. Se a mudança afetar a API, atualizar `docs/rest-api.md`.
+5. Se a mudança afetar o banco, atualizar `docs/database.md`.
+6. Se a mudança afetar testes, atualizar `docs/testing-strategy.md`.
+7. Manter `README.md` atualizado com instruções de execução.
+
+## Checklist antes de commitar
+- [ ] Código implementado
+- [ ] Testes passando
+- [ ] Documentação atualizada ou criada
+- [ ] Registro de IA atualizado
+- [ ] Commit semântico

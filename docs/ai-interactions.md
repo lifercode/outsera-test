@@ -1,0 +1,26 @@
+# Registro de Interações com IA
+
+## Ferramentas utilizadas
+- Cursor AI (Claude Sonnet 4.5)
+
+## Interações
+
+### 01/12/2026 — Fase 0 (Estrutura e documentação)
+**Prompt:**
+> Crie um projeto Node.js vazio chamado outsera-test para um teste técnico de API RESTful (Golden Raspberry Awards). Antes de codar, monte a estrutura de documentação e configuração de IA profissional, cobrindo: rules (.cursor/rules/), skills (.agents/), docs (stack, database, rest-api, testing-strategy, decisions, architecture, instructions, ai-interactions, git-workflow), AGENTS.md, README.md. Pastas vazias: src/, tests/, data/. Não escreva código de aplicação ainda — apenas estrutura e documentação.
+
+Inclua também uma regra de documentação: crie .cursor/rules/documentation.mdc (alwaysApply: true) com o checklist: "A cada ajuste novo implementado (feature, fix, refactor, config), deve-se atualizar ou criar documentação relevante em docs/. Atualizar docs/ai-interactions.md com prompt e ajuste manual. Se afetar arquitetura, adicionar/atualizar ADR. Se afetar API, atualizar docs/rest-api.md. Se afetar banco, atualizar docs/database.md. Se afetar testes, atualizar docs/testing-strategy.md. Manter README.md atualizado. Checklist antes de commitar: código implementado, testes passando, documentação atualizada, registro de IA atualizado, commit semântico."
+
+Adicione no AGENTS.md a regra: "Toda mudança deve ser acompanhada de atualização ou criação de documentação."
+
+Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conventional Commits simplificado (feat, fix, test, docs, refactor, chore) e fluxo de branches/PRs.
+
+**Resposta aceita/rejeitada:** Aceita — estrutura gerada conforme solicitado.
+**Ajuste manual:** Nenhum.
+
+---
+
+### [Data] — [Fase]
+**Prompt:** ...
+**Resposta aceita/rejeitada:** ...
+**Ajuste manual:** ...

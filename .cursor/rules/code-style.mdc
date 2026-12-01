@@ -1,0 +1,14 @@
+---
+description: Estilo de código do projeto
+globs: "src/**/*.js"
+alwaysApply: false
+---
+
+# Estilo de Código
+
+- Funções pequenas e com responsabilidade única
+- Sem classes desnecessárias — preferir funções puras
+- Tratamento de erro explícito (try/catch nos boundaries)
+- Sem console.log em produção — usar logger
+- Async/await, não callbacks
+- Validação de entrada na camada de rota

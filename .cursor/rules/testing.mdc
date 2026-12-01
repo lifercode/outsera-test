@@ -1,0 +1,13 @@
+---
+description: Regras de testes de integração
+globs: "tests/**/*.js"
+alwaysApply: false
+---
+
+# Testes
+
+- Somente testes de integração (sem mocks de DB)
+- Banco em memória real, populado com CSV real
+- Cada teste valida resposta exata contra dados conhecidos
+- Cobrir: carga do CSV, endpoint principal, casos de borda
+- Nomenclatura: describe/it em português descritivo

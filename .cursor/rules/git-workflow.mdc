@@ -1,0 +1,20 @@
+---
+description: Padrão de commit e fluxo de git
+globs: "**/*"
+alwaysApply: true
+---
+
+# Git Workflow
+
+## Commit messages (Conventional Commits simplificado)
+Formato: `<tipo>(<escopo>): <descrição curta>`
+
+Tipos: feat, fix, test, docs, refactor, chore
+Exemplos: `feat(api): add awards interval endpoint`, `fix(csv): handle producers with and`
+
+## Regras
+- Commits pequenos e atômicos (uma mudança por commit)
+- Sempre rodar testes antes de commitar
+- Atualizar docs a cada mudança (ver documentation.mdc)
+- Branch por feature: `feat/<nome-curto>`
+- PR para main com checklist completo

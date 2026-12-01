@@ -1,0 +1,27 @@
+---
+description: Contexto geral do projeto de teste técnico Outsera
+globs: "**/*"
+alwaysApply: true
+---
+
+# Projeto: Golden Raspberry Awards API
+
+## Objetivo
+API RESTful (nível 2 Richardson) que lê CSV de filmes e expõe produtores com maior/menor intervalo entre prêmios consecutivos.
+
+## Stack
+- Node.js + Express (ou Fastify)
+- SQLite em memória (better-sqlite3)
+- Jest + Supertest (testes de integração)
+
+## Regras de negócio
+- CSV carregado no boot da aplicação
+- Produtores múltiplos por filme (split por vírgula e "and")
+- Apenas vencedores (winner=yes) contam
+- Intervalo = diferença em anos entre wins consecutivos do mesmo produtor
+- Retornar min e max com todos os produtores que empatam
+
+## Convenções
+- Código em inglês, comentários em português quando necessário
+- Commits semânticos (feat:, fix:, test:, docs:)
+- Sem hardcoded de dados — lógica genérica para qualquer dataset
