@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS movies (
   - Conversão de `year` para número inteiro; linhas sem `year` inteiro válido ou sem `title` são ignoradas, contabilizadas em `skipped` e registradas em `warnings: string[]` (sem `console.log`/`console.warn`).
   - `winner` convertido para `1` quando o valor (após `trim().toLowerCase()`) for `"yes"`, e `0` caso contrário (vazio, `"no"`, etc.).
 - **Inserção em batch**: todas as linhas válidas são inseridas em uma única transação SQLite via `db.transaction` com prepared statement, garantindo atomicidade e performance.
+- **Recarga idempotente**: no início da mesma transação, `loadCsv` executa `DELETE FROM movies` e em seguida reinsere as linhas válidas. Uma segunda chamada na mesma conexão substitui o dataset sem duplicar linhas; se a inserção falhar, o delete também é revertido (atomicidade preservada). O campo `inserted` continua refletindo a quantidade de linhas válidas do CSV carregado.
 
 ## Carga no boot (`src/server.ts`)
 - No startup, `start()` chama `await loadCsv(db)` antes de `app.listen(PORT)`.

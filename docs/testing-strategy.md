@@ -12,6 +12,7 @@
    - Banco SQLite `:memory:` isolado (mesmo schema de `src/db.ts`), sem usar o singleton de `src/db.ts`
    - `loadCsv(db)` com o CSV real (sem mocks); conexão fechada no `afterAll`
    - Valida `inserted === 206`, `skipped === 0`, `warnings.length === 0`, `COUNT(*) = 206` e `COUNT(*) WHERE winner = 1 = 42`
+   - Recarga idempotente: chama `loadCsv(db)` duas vezes e valida que permanece com `COUNT(*) = 206` e `42` vencedores
 3. Endpoint principal (`tests/awards-interval.integration.test.ts`):
    - Integração HTTP com Supertest contra o `app` Express exportado
    - Banco real (`db`) populado via `loadCsv(db)` no `beforeAll` (sem mocks de DB)

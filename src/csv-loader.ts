@@ -83,6 +83,7 @@ export async function loadCsv(
           `);
 
           const insertMany = db.transaction((items: MovieRow[]) => {
+            db.exec('DELETE FROM movies');
             for (const item of items) {
               insertStmt.run(item);
             }

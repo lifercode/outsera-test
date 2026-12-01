@@ -126,3 +126,14 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 **Resposta aceita/rejeitada:** Aceita — `eslint.config.mjs` com `flat/recommended` + ignores; lint limpo sem mudanças de negócio; docs atualizados.
 **Ajuste manual:** Removida redefinição redundante de parser/`files` após o spread de `flat/recommended` (preset já configura isso).
+
+---
+
+### 01/12/2026 — Idempotência de `loadCsv`
+**Prompt:**
+> O loadCsv duplica os dados se rodar duas vezes na mesma conexão. Vamos torna-lo idempotente. Limpe a tabela movies no início da mesma transação antes de inserir, preservando a atomicidade. Documente a semântica de recarga em docs/database.md e adicione um teste de integração que carrega o CSV duas vezes e valida que continua com 206 linhas e 42 vencedores. Sem mocks. Depois é npm test, npm run build e npm run lint.
+>
+> Em tests/awards-interval.integration.test.ts, remova db.exec('DELETE FROM movies') do beforeAll e deixe apenas await loadCsv(db).
+
+**Resposta aceita/rejeitada:** Aceita — `DELETE FROM movies` na mesma transação de insert; teste de recarga; cleanup do beforeAll de awards-interval; docs atualizados.
+**Ajuste manual:** Nenhum.

@@ -5,7 +5,6 @@ import { loadCsv } from '../src/csv-loader';
 
 describe('GET /producers/awards-interval', () => {
   beforeAll(async () => {
-    db.exec('DELETE FROM movies');
     await loadCsv(db);
   });
 
