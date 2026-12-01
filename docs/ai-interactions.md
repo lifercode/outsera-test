@@ -20,6 +20,15 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 ---
 
+### 01/12/2026 — Fase 1 (Setup TypeScript e dependências)
+**Prompt:**
+> Setup TypeScript: `npm init -y`, instalar produção (`express`, `better-sqlite3`, `csv-parser`) e dev (`typescript`, `tsx`, `@types/node`, `@types/express`, `@types/jest`, `jest`, `ts-jest`, `supertest`, `@types/supertest`, `eslint`, `@typescript-eslint/parser`, `@typescript-eslint/eslint-plugin`), criar `tsconfig.json`, configurar scripts e Jest no `package.json`, atualizar `.gitignore`, copiar `Movielist.csv` para `data/movielist.csv` e documentar justificativas em `docs/stack.md` / `README.md`. Não escrever código de aplicação.
+
+**Resposta aceita/rejeitada:** Aceita — setup TypeScript, dependências, configurações, CSV e documentação aplicados.
+**Ajuste manual:** Fornecido caminho do arquivo `Movielist.csv` para cópia em `data/movielist.csv`.
+
+---
+
 ### [Data] — [Fase]
 **Prompt:** ...
 **Resposta aceita/rejeitada:** ...
