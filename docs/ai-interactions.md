@@ -93,6 +93,15 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 ---
 
+### 01/12/2026 — Teste de carga CSV (`tests/csv-load.test.ts`)
+**Prompt:**
+> Crie o teste do `csv-load.test.ts`: banco `:memory:` isolado com tabela `movies` (mesmo schema de `src/db.ts`), chama `loadCsv(db)` e valida `inserted === 206`, `skipped === 0`, `warnings.length === 0`, `COUNT(*) = 206` e `COUNT(*) WHERE winner = 1 = 42`; fecha a conexão no `afterAll`; sem mocks (banco real, CSV real). Depois validar com `npm test` e `npm run build`.
+
+**Resposta aceita/rejeitada:** Aceita — `tests/csv-load.test.ts` e documentação de testes atualizados.
+**Ajuste manual:** Nenhum.
+
+---
+
 ### [Data] — [Fase]
 **Prompt:** ...
 **Resposta aceita/rejeitada:** ...

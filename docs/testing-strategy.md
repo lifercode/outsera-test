@@ -8,11 +8,15 @@
 1. Lógica de intervalos (`tests/intervals.test.ts`):
    - `parseProducers`: separação por vírgula e `"and"`, remoção de espaços extras, deduplicação case-insensitive e preservação de nomes contendo `"and"`
    - `calculateIntervals`: dataset real (42 vencedores), empates em `min`/`max`, produtor com 1 vitória (ignorado) e dataset vazio
-2. Endpoint principal (`tests/awards-interval.integration.test.ts`):
+2. Carga do CSV (`tests/csv-load.test.ts`):
+   - Banco SQLite `:memory:` isolado (mesmo schema de `src/db.ts`), sem usar o singleton de `src/db.ts`
+   - `loadCsv(db)` com o CSV real (sem mocks); conexão fechada no `afterAll`
+   - Valida `inserted === 206`, `skipped === 0`, `warnings.length === 0`, `COUNT(*) = 206` e `COUNT(*) WHERE winner = 1 = 42`
+3. Endpoint principal (`tests/awards-interval.integration.test.ts`):
    - Integração HTTP com Supertest contra o `app` Express exportado
    - Banco real (`db`) populado via `loadCsv(db)` no `beforeAll` (sem mocks de DB)
    - Valida `GET /producers/awards-interval` com status `200`, `Content-Type` JSON e payload exato do dataset real (`Joel Silver` / `Matthew Vaughn`)
-3. Casos de borda cobertos na lógica pura:
+4. Casos de borda cobertos na lógica pura:
    - Produtor com 1 único prêmio (não aparece)
    - Empate em min/max (múltiplos produtores)
    - Dataset vazio
