@@ -66,6 +66,15 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 ---
 
+### 01/12/2026 — Ajuste de `closeDb()` idempotente e caminho padrão do CSV
+**Prompt:**
+> Ajuste o `closeDb()` em `src/db.ts` para ficar idempotente, se a conexão já estiver fechada, não lançar erro. E também ajuste o `src/csv-loader.ts` para substituir `path.resolve(process.cwd(), 'data/movielist.csv')` por `path.resolve(__dirname, '..', 'data', 'movielist.csv')` para não depender do diretório de execução. Depois é `npm test` e `npm run build` pra validar.
+
+**Resposta aceita/rejeitada:** Aceita — `src/db.ts`, `src/csv-loader.ts` e `docs/database.md` atualizados e validados com `npm test` e `npm run build`.
+**Ajuste manual:** Nenhum.
+
+---
+
 ### [Data] — [Fase]
 **Prompt:** ...
 **Resposta aceita/rejeitada:** ...

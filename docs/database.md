@@ -3,7 +3,7 @@
 ## Implementação (`src/db.ts`)
 - Instância SQLite in-memory (`:memory:`) criada via `better-sqlite3` e exportada como `db`.
 - A tabela `movies` é criada automaticamente no boot com `CREATE TABLE IF NOT EXISTS` dentro de um bloco `try/catch` (estratégia *fail fast*: se a inicialização do schema falhar, lança `Error` com mensagem clara para impedir a aplicação de subir sem banco).
-- Exporta também `closeDb()` para encerrar a conexão (`db.close()`), facilitando limpeza em testes.
+- Exporta também `closeDb()` para encerrar a conexão (`db.close()`), de forma idempotente (verifica `db.open` antes de fechar, evitando erro caso já esteja fechada), facilitando limpeza em testes.
 
 ## Schema
 
@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS movies (
 
 ## Carga inicial (`src/csv-loader.ts`)
 - Exporta `loadCsv(db, csvPath?)`, retornando `Promise<LoadCsvResult>` (`{ inserted, skipped, warnings }`), reutilizável no boot da aplicação e em testes com datasets alternativos.
-- **Resolução do arquivo**: utiliza o argumento `csvPath`, depois `process.env.CSV_PATH`, e por padrão `data/movielist.csv`.
+- **Resolução do arquivo**: utiliza o argumento `csvPath`, depois `process.env.CSV_PATH`, e por padrão `path.resolve(__dirname, '..', 'data', 'movielist.csv')` (independente do diretório de execução `cwd`).
 - **Parsing robusto (`csv-parser`)**:
   - Delimitador `;` e normalização de cabeçalhos (`trim().toLowerCase()`).
   - Normalização de strings com `trim()` em `title`, `studios` e `producers`.

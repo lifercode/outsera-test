@@ -26,7 +26,7 @@ export async function loadCsv(
   const filePath =
     csvPath ??
     process.env.CSV_PATH ??
-    path.resolve(process.cwd(), 'data/movielist.csv');
+    path.resolve(__dirname, '..', 'data', 'movielist.csv');
 
   return new Promise<LoadCsvResult>((resolve, reject) => {
     const rows: MovieRow[] = [];

@@ -19,5 +19,7 @@ try {
 }
 
 export function closeDb(): void {
-  db.close();
+  if (db.open) {
+    db.close();
+  }
 }
