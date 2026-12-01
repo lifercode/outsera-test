@@ -3,6 +3,7 @@
 ## Middlewares
 - `cors()` — permite acesso cross-origin
 - `express.json()` — parse de JSON no body
+- catch-all 404 — rotas não registradas respondem `{ error: 'Not found' }`
 
 ## Endpoint principal
 
@@ -41,13 +42,38 @@ Consulta os filmes vencedores (`winner = 1`) no SQLite in-memory, calcula os int
 }
 ```
 
+## Health check
+
+```
+GET /health
+```
+
+Verifica se a API está no ar. Não depende do banco nem do CSV.
+
+### Resposta (200)
+```json
+{
+  "status": "ok"
+}
+```
+
+## Rotas não encontradas
+
+Qualquer path/método não registrado cai no middleware catch-all.
+
+### Resposta (404)
+```json
+{
+  "error": "Not found"
+}
+```
+
 ## Convenções REST
 - Verbos HTTP corretos (GET para leitura)
 - URIs de recursos (não ações)
-- Status codes: 200 (ok), 500 (erro interno)
+- Status codes: 200 (ok), 404 (não encontrado), 500 (erro interno)
 - Content-Type: application/json
 - Sem HATEOAS (nível 2, não 3)
 
 ## Rotas auxiliares (opcional)
 - `GET /movies` — lista todos
-- `GET /health` — health check

@@ -102,6 +102,24 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 ---
 
+### 01/12/2026 — Health check (`GET /health`)
+**Prompt:**
+> Adicione GET /health em src/routes/producers.ts (ou rota separada) retornando 200 com { status: 'ok' }. Sem dependências novas. Rode npm test e npm run build.
+
+**Resposta aceita/rejeitada:** Aceita — rota dedicada em `src/routes/health.ts`, teste de integração e docs atualizados.
+**Ajuste manual:** Nenhum.
+
+---
+
+### 01/12/2026 — Middleware catch-all 404
+**Prompt:**
+> No src/app.ts, depois de registrar as rotas, adicione um middleware catch-all que responda 404 com { error: 'Not found' } para rotas não registradas. Depois npm test e npm run build pra validar.
+
+**Resposta aceita/rejeitada:** Aceita — catch-all em `src/app.ts` e docs da API atualizados.
+**Ajuste manual:** Nenhum.
+
+---
+
 ### [Data] — [Fase]
 **Prompt:** ...
 **Resposta aceita/rejeitada:** ...

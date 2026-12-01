@@ -9,6 +9,7 @@ CSV → parser (`loadCsv` no boot) → SQLite (memória) → service (`getAwards
 ## Camadas
 - `src/server.ts` — boot: carrega CSV e inicia `listen`
 - `src/app.ts` — Express + middlewares (`cors`, `json`) + registro de rotas
+- `src/routes/health.ts` — `GET /health`
 - `src/routes/producers.ts` — `GET /producers/awards-interval`
 - `src/services/awards.ts` — consulta vencedores e calcula intervalos
 - `src/intervals.ts` — lógica pura de domínio

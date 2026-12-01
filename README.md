@@ -16,10 +16,13 @@ npm test       # Executa testes com Jest + ts-jest (--runInBand)
 npm run lint   # Analisa arquivos .ts com ESLint
 ```
 
-## Endpoint
+## Endpoints
 ```bash
 # sobe a API (carrega o CSV no boot; PORT default 3000)
 npm run dev
+
+# health check
+curl http://localhost:3000/health
 
 # consulta intervalos mínimo/máximo entre prêmios consecutivos
 curl http://localhost:3000/producers/awards-interval

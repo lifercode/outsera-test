@@ -16,7 +16,10 @@
    - Integração HTTP com Supertest contra o `app` Express exportado
    - Banco real (`db`) populado via `loadCsv(db)` no `beforeAll` (sem mocks de DB)
    - Valida `GET /producers/awards-interval` com status `200`, `Content-Type` JSON e payload exato do dataset real (`Joel Silver` / `Matthew Vaughn`)
-4. Casos de borda cobertos na lógica pura:
+4. Health check (`tests/health.integration.test.ts`):
+   - Supertest contra o `app` Express (sem CSV/DB)
+   - Valida `GET /health` com status `200`, `Content-Type` JSON e body `{ status: 'ok' }`
+5. Casos de borda cobertos na lógica pura:
    - Produtor com 1 único prêmio (não aparece)
    - Empate em min/max (múltiplos produtores)
    - Dataset vazio
