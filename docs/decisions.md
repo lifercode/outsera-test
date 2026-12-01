@@ -21,6 +21,14 @@
 **Alternativas:** Vitest (mais rápido, menos maduro)
 
 ## ADR-005: Split de produtores
-**Decisão:** Split por vírgula e "and" (regex)
-**Motivo:** CSV usa ambos separadores
-**Risco:** Nomes contendo "and" (ex.: "Ben and Jerry") — mitigar com regex cuidadosa
+**Decisão:** Split por vírgula e `"and"` (regex), com pré-normalização de `"and"` colado
+**Motivo:** CSV usa ambos separadores; dataset real inclui casos sujos como `Robbinsand Sharla`
+**Heurística:**
+1. Pré-normaliza `and` colado com `/([A-Za-z]{3,})[Aa][Nn][Dd](\s+)(?=[A-Z])/g` → `$1 and$2` (≥3 letras antes + maiúscula depois)
+2. Split por vírgula / `, and` / ` and `
+3. Colapsa espaços e deduplica case-insensitive (preserva a primeira capitalização vista)
+**Proteção:** nomes curtos com `and` interno (`Brand`, `Rand`, `Sand`, `Grand`, `Stand`) não passam no limiar de 3 letras e não são partidos pela heurística de colado
+**Tradeoffs:**
+- `and` com espaços (`Ben and Jerry`) continua sempre separador — sem dicionário de nomes compostos
+- **Residual:** nomes raros terminando em `...and` com ≥3 letras no prefixo e seguidos de maiúscula ainda podem ser divididos (ex.: `Thousand Smith` → `Thous` + `Smith`)
+- Não infere vírgulas faltantes entre nomes (`Sharla Sumpter Bridgett` permanece um token)

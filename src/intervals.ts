@@ -20,8 +20,14 @@ export function parseProducers(producers: string): string[] {
     return [];
   }
 
+  // "and" colado (ex.: Robbinsand Sharla): exige ≥3 letras antes + maiúscula depois
+  const withSpacedAnd = producers.replace(
+    /([A-Za-z]{3,})[Aa][Nn][Dd](\s+)(?=[A-Z])/g,
+    '$1 and$2',
+  );
+
   // Separa por vírgula, ", and" ou " and " sem quebrar nomes que contenham "and"
-  const parts = producers.split(/(?:\s*,\s*(?:and\s+)?|\s+and\s+)/i);
+  const parts = withSpacedAnd.split(/(?:\s*,\s*(?:and\s+)?|\s+and\s+)/i);
   const seen = new Set<string>();
   const result: string[] = [];
 

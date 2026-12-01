@@ -137,3 +137,14 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 **Resposta aceita/rejeitada:** Aceita — `DELETE FROM movies` na mesma transação de insert; teste de recarga; cleanup do beforeAll de awards-interval; docs atualizados.
 **Ajuste manual:** Nenhum.
+
+---
+
+### 01/12/2026 — Robustez de `parseProducers` (and colado)
+**Prompt:**
+> Vamos otimizar o parseProducers em src/intervals.ts contra dados sujos. O CSV real tem o caso colado "Brian Robbinsand Sharla Sumpter Bridgett". Trate o "and" colado ao nome anterior, mas sem quebrar nomes legítimos que contêm "and" (ex: Anderson, Brand). Normalize espaços múltiplos e capitalização para deduplicar. Documente a heurística e o tradeoff. Adicione testes (and colado, espaços irregulares, vírgulas+and, and interno, duplicados por capitalização).
+>
+> Refinamento: usar `([A-Za-z]{3,})[Aa][Nn][Dd](\s+)(?=[A-Z])` (≥3 letras antes). Testes negativos para Brand X and Y, Rand Paul and Someone, Sand Hill and Road. Documentar tradeoff residual (ex.: Thousand Smith).
+
+**Resposta aceita/rejeitada:** Aceita — pré-normalização com limiar `{3,}`, testes positivos/negativos, ADR-005 e docs atualizados.
+**Ajuste manual:** Nenhum.

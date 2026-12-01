@@ -17,6 +17,6 @@ CSV → parser (`loadCsv` no boot) → SQLite (memória) → service (`getAwards
 
 ## Decisões
 - SQLite em memória: sem instalação externa, rápido para testes
-- Split de produtores: vírgula e "and" (cuidado com nomes contendo "and")
+- Split de produtores: vírgula e `"and"`, com heurística de `"and"` colado (≥3 letras antes + maiúscula depois; ver ADR-005)
 - Sem ORM: queries diretas para simplicidade
 - Separação app/server: `app` exportado para testes com Supertest sem subir porta

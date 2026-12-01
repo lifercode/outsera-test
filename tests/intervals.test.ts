@@ -14,10 +14,47 @@ describe('parseProducers', () => {
     ).toEqual(['Allan Carr', 'Bob Yari', 'Matthew Vaughn']);
   });
 
+  it('splits glued "and" when prefix has at least 3 letters', () => {
+    expect(
+      parseProducers('Brian Robbinsand Sharla Sumpter Bridgett'),
+    ).toEqual(['Brian Robbins', 'Sharla Sumpter Bridgett']);
+  });
+
+  it('handles irregular spacing around "and"', () => {
+    expect(parseProducers('Allan Carr   and    Bob Yari')).toEqual([
+      'Allan Carr',
+      'Bob Yari',
+    ]);
+  });
+
+  it('handles commas combined with "and"', () => {
+    expect(parseProducers('Allan Carr, Bob Yari, and Matthew Vaughn')).toEqual([
+      'Allan Carr',
+      'Bob Yari',
+      'Matthew Vaughn',
+    ]);
+    expect(parseProducers('Allan Carr,and Bob Yari')).toEqual([
+      'Allan Carr',
+      'Bob Yari',
+    ]);
+  });
+
   it('does not split producer names containing "and"', () => {
     expect(parseProducers('Paul W. S. Anderson and Alexander Salkind')).toEqual([
       'Paul W. S. Anderson',
       'Alexander Salkind',
+    ]);
+  });
+
+  it('does not split short names ending in "and" before a capital word', () => {
+    expect(parseProducers('Brand X and Y')).toEqual(['Brand X', 'Y']);
+    expect(parseProducers('Rand Paul and Someone')).toEqual([
+      'Rand Paul',
+      'Someone',
+    ]);
+    expect(parseProducers('Sand Hill and Road')).toEqual([
+      'Sand Hill',
+      'Road',
     ]);
   });
 

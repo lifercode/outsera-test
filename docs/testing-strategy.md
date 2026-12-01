@@ -6,7 +6,7 @@
 
 ## Escopo
 1. Lógica de intervalos (`tests/intervals.test.ts`):
-   - `parseProducers`: separação por vírgula e `"and"`, remoção de espaços extras, deduplicação case-insensitive e preservação de nomes contendo `"and"`
+   - `parseProducers`: separação por vírgula e `"and"`; `"and"` colado (ex.: `Robbinsand`); espaços irregulares; vírgulas combinadas com `"and"`; preservação de `"and"` interno (`Anderson`); negativos para nomes curtos (`Brand X`, `Rand Paul`, `Sand Hill`); deduplicação case-insensitive
    - `calculateIntervals`: dataset real (42 vencedores), empates em `min`/`max`, produtor com 1 vitória (ignorado) e dataset vazio
 2. Carga do CSV (`tests/csv-load.test.ts`):
    - Banco SQLite `:memory:` isolado (mesmo schema de `src/db.ts`), sem usar o singleton de `src/db.ts`
