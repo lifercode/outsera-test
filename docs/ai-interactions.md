@@ -188,3 +188,23 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 **Resposta aceita/rejeitada:** Aceita — testes adicionados em `tests/intervals.integration.test.ts`; docs atualizados.
 **Ajuste manual:** Nenhum.
+
+---
+
+### 01/12/2026 — Testes de integração para caminhos de erro
+**Prompt:**
+> Adicione testes de integração para caminhos de erro, sem mockar o banco: (1) `loadCsv` com arquivo inexistente rejeita com mensagem clara; (2) `loadCsv` com CSV contendo linhas inválidas incrementa skipped/warnings sem quebrar; (3) endpoint responde com formato JSON de erro quando aplicável. Validar códigos HTTP e formato.
+>
+> Refinamentos: arquivo `tests/csv-load-errors.integration.test.ts` com DB isolado por teste (`beforeEach`/`afterEach`); fixture fixa `invalid-lines-movielist.csv`; inexistente com `rejects.toThrow(\`Failed to load CSV from "${missingPath}": ENOENT\`)` e `COUNT(*)` antes === depois; HTTP em `tests/api-errors.integration.test.ts` com `createApp(new Database(':memory:'))` sem schema para 404 e 500; `Content-Type` via `toMatch(/application\/json/)`; aceite com `npm test`, `npm run build` e `npm run lint`.
+
+**Resposta aceita/rejeitada:** Aceita — fixture, testes CSV/HTTP de erro e docs atualizados.
+**Ajuste manual:** Nenhum.
+
+---
+
+### 01/12/2026 — Assert de linha intacta no CSV inexistente
+**Prompt:**
+> Em `tests/csv-load-errors.integration.test.ts`, no teste de arquivo inexistente, inserir uma linha em `movies` antes do `loadCsv` rejeitado e, depois, assertar `COUNT(*) === 1` e a linha intacta (`year` 1999, `title` 'Existing Movie'). Remover `countBefore`/`countAfter` e manter o `rejects.toThrow(...ENOENT)`.
+
+**Resposta aceita/rejeitada:** Aceita — pré-insert + asserts de integridade; docs atualizados.
+**Ajuste manual:** Nenhum.

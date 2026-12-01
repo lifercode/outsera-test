@@ -28,6 +28,14 @@
 5. Health check (`tests/health.integration.test.ts`):
    - Supertest contra o `app` Express (sem CSV/DB)
    - Valida `GET /health` com status `200`, `Content-Type` JSON e body `{ status: 'ok' }`
+6. Caminhos de erro do CSV (`tests/csv-load-errors.integration.test.ts`):
+   - DB isolado por teste: `beforeEach` → `Database(':memory:')` + `createMoviesSchema`; `afterEach` → `db.close()` (não reutiliza o DB de `csv-load.test.ts`)
+   - Arquivo inexistente: pré-insere linha (`year=1999`, `title='Existing Movie'`), `rejects.toThrow(\`Failed to load CSV from "${missingPath}": ENOENT\`)`, depois `COUNT(*) === 1` e linha intacta (`year`/`title`)
+   - Fixture `tests/fixtures/invalid-lines-movielist.csv`: year inválido (`abc`), title vazio e 1 linha válida → `inserted === 1`, `skipped === 2`, warnings exatas, `COUNT(*) === 1`
+7. Respostas HTTP de erro (`tests/api-errors.integration.test.ts`):
+   - `beforeEach`: `createApp(new Database(':memory:'))` sem schema; `afterEach` fecha o DB (cada teste com DB/app próprios)
+   - `GET /unknown-route` → `404`, `Content-Type` via `toMatch(/application\/json/)`, body `{ error: 'Not found' }`
+   - `GET /producers/awards-interval` (tabela ausente) → `500`, mesmo check de `Content-Type`, body `{ error: 'Internal server error while calculating awards intervals' }`
 
 ## Ferramentas
 - Jest (runner + assertions)
@@ -40,5 +48,6 @@
 ## Dados de teste
 - CSV real: `data/movielist.csv`
 - CSV alternativo: `tests/fixtures/alternate-movielist.csv`
+- CSV com linhas inválidas: `tests/fixtures/invalid-lines-movielist.csv`
 - Inserts sintéticos em `:memory:` para bordas de parse/intervalo (`intervals.integration.test.ts`)
 - Testes devem passar com datasets alternativos (avaliação)
