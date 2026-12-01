@@ -19,7 +19,9 @@
 - Jest + `ts-jest` + Supertest (testes de integração)
 
 ## Lint/Format
-- ESLint + `@typescript-eslint/parser` + `@typescript-eslint/eslint-plugin`
+- ESLint 10 (flat config em `eslint.config.mjs`)
+- `@typescript-eslint/parser` + `@typescript-eslint/eslint-plugin` (`flat/recommended`)
+- Ignores: `dist/`, `node_modules/`, `.specstory/`
 
 ## Ferramentas de Desenvolvimento / Rastreabilidade de IA
 - **SpecStory** (extensão Cursor): salvamento automático do histórico de interações com IA em `.specstory/history/`.
@@ -44,7 +46,7 @@
 - **`build` (`tsc`)**: usa o compilador oficial do TypeScript para gerar os arquivos JavaScript em `dist/` prontos para produção.
 - **`start` (`node dist/server.js`)**: executa o build compilado em ambiente de produção sem overhead de transpilação em runtime.
 - **`test` (`jest --runInBand`) + `ts-jest`**: `ts-jest` permite rodar testes escritos em TypeScript nativamente com `testEnvironment: "node"`, e `--runInBand` garante execução sequencial previsível para testes de integração com SQLite em memória.
-- **`lint` (`eslint "**/*.ts"`)**: valida padrões de código e regras de tipagem com `@typescript-eslint`.
+- **`lint` (`eslint "**/*.ts"`)**: valida padrões de código com ESLint 10 + `@typescript-eslint` via flat config (`eslint.config.mjs`), ignorando `dist/`, `node_modules/` e `.specstory/`.
 
 ### Rastreabilidade de IA (`SpecStory`)
 - **Auditoria de interações**: o SpecStory registra automaticamente o histórico completo de prompts e respostas em `.specstory/history/`, complementando o resumo curado em `docs/ai-interactions.md` para consultas rápidas.

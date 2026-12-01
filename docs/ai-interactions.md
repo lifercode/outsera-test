@@ -120,7 +120,9 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 ---
 
-### [Data] — [Fase]
-**Prompt:** ...
-**Resposta aceita/rejeitada:** ...
-**Ajuste manual:** ...
+### 01/12/2026 — Fix ESLint 10 (flat config)
+**Prompt:**
+> O npm run lint está quebrado! ESLint 10 exige flat config e não existe eslint.config.* no repo. Crie eslint.config.mjs usando typescript-eslint (parser + plugin já instalados), ignorando dist/, node_modules/ e os .specstory/. Garanta que npm run lint rode limpo nos arquivos .ts sem alterar as regras de negócio. Ajuste os scripts se precisar. Depois rode npm run lint, npm test e npm run build.
+
+**Resposta aceita/rejeitada:** Aceita — `eslint.config.mjs` com `flat/recommended` + ignores; lint limpo sem mudanças de negócio; docs atualizados.
+**Ajuste manual:** Removida redefinição redundante de parser/`files` após o spread de `flat/recommended` (preset já configura isso).
