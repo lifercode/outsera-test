@@ -32,3 +32,9 @@
 - `and` com espaços (`Ben and Jerry`) continua sempre separador — sem dicionário de nomes compostos
 - **Residual:** nomes raros terminando em `...and` com ≥3 letras no prefixo e seguidos de maiúscula ainda podem ser divididos (ex.: `Thousand Smith` → `Thous` + `Smith`)
 - Não infere vírgulas faltantes entre nomes (`Sharla Sumpter Bridgett` permanece um token)
+
+## ADR-006: Injeção mínima de DB na app
+**Decisão:** `createApp(database?)` com default no singleton `db` + `createProducersRouter(database)` com DB obrigatório; `createMoviesSchema` em `src/schema.ts` separado
+**Motivo:** testes de integração com CSV alternativo precisam de SQLite `:memory:` isolado acessível via Supertest, sem mocks e sem depender de `src/db.ts` só para criar o schema; importar `src/db.ts` instancia o singleton no load, e o teste ainda o cria vazio via `createApp`
+**Alternativas:** carregar o CSV alternativo no singleton (sem isolamento; polui estado entre suites); mockar o banco (proibido pelos requisitos)
+**Tradeoffs:** pequena superfície de factory na app/rota; contrato HTTP e `services/awards.ts` permanecem inalterados; o default de DB fica só em `createApp`

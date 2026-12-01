@@ -1,21 +1,13 @@
 import Database from 'better-sqlite3';
 import { loadCsv } from '../src/csv-loader';
+import { createMoviesSchema } from '../src/schema';
 
 describe('loadCsv', () => {
   let db: Database.Database;
 
   beforeAll(() => {
     db = new Database(':memory:');
-    db.exec(`
-      CREATE TABLE movies (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        year INTEGER NOT NULL,
-        title TEXT NOT NULL,
-        studios TEXT,
-        producers TEXT,
-        winner INTEGER DEFAULT 0
-      )
-    `);
+    createMoviesSchema(db);
   });
 
   afterAll(() => {

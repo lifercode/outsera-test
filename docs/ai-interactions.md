@@ -148,3 +148,21 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 **Resposta aceita/rejeitada:** Aceita — pré-normalização com limiar `{3,}`, testes positivos/negativos, ADR-005 e docs atualizados.
 **Ajuste manual:** Nenhum.
+
+---
+
+### 01/12/2026 — Teste de integração com CSV alternativo
+**Prompt:**
+> Adicionar teste de integração com CSV diferente do original: fixture própria (`tests/fixtures/alternate-movielist.csv`, separador `;`, mesmas colunas), fluxo completo com SQLite isolado → `loadCsv` → lógica de negócio → Supertest, sem mocks de banco. Cenários: empate min/max, múltiplos produtores no mesmo filme, produtor com uma única vitória. Extrair `createMoviesSchema` para `src/schema.ts` (só `exec`); fail-fast exclusivo em `src/db.ts`. DI mínima via `createApp`/`createProducersRouter`. Payload e contagens fixos; ordenar `actual`/`expected` por `producer` antes do `toEqual` (SELECT sem ORDER BY). `services/awards.ts`, `intervals.ts`, contrato HTTP e teste do dataset real fora de escopo. Validar com `npm test`, `npm run build` e `npm run lint`.
+
+**Resposta aceita/rejeitada:** Aceita — schema module, DI mínima, fixture, teste E2E alternativo e docs (ADR-006).
+**Ajuste manual:** Nenhum.
+
+---
+
+### 01/12/2026 — Remoção de código morto em `producers.ts`
+**Prompt:**
+> Remover código morto de `src/routes/producers.ts`: apagar `export const producersRouter = createProducersRouter()`; remover o parâmetro default de `createProducersRouter` (DB obrigatório); remover o import de `db`. Manter `createApp(database = db)` e `export const app` em `src/app.ts`.
+
+**Resposta aceita/rejeitada:** Aceita — router sem default/export morto; docs de architecture/ADR-006 atualizados.
+**Ajuste manual:** Nenhum.

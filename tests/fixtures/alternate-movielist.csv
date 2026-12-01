@@ -1,0 +1,14 @@
+year;title;studios;producers;winner
+1980;Carol First;Studio A;Carol;yes
+1985;Dave First;Studio B;Dave;yes
+1990;Alice First;Studio C;Alice;yes
+1991;Alice Second;Studio C;Alice;yes
+1995;Bob First;Studio D;Bob;yes
+1996;Bob Second;Studio D;Bob;yes
+2000;Eve and Frank Movie;Studio E;Eve and Frank;yes
+2005;Eve Second;Studio E;Eve;yes
+2010;Carol Second;Studio A;Carol;yes
+2015;Dave Second;Studio B;Dave;yes
+2018;Solo Movie;Studio F;Solo Producer;yes
+2019;Ghost First;Studio G;Ghost Producer;no
+2020;Ghost Second;Studio G;Ghost Producer;no

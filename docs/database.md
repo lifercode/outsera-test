@@ -1,11 +1,15 @@
 # Banco de Dados
 
+## Schema (`src/schema.ts`)
+- Exporta `createMoviesSchema(database)` com apenas `database.exec(...)` do `CREATE TABLE IF NOT EXISTS movies (...)`.
+- Sem `try/catch` neste módulo — reutilizável em testes com banco isolado sem instanciar o singleton de `src/db.ts`.
+
 ## Implementação (`src/db.ts`)
 - Instância SQLite in-memory (`:memory:`) criada via `better-sqlite3` e exportada como `db`.
-- A tabela `movies` é criada automaticamente no boot com `CREATE TABLE IF NOT EXISTS` dentro de um bloco `try/catch` (estratégia *fail fast*: se a inicialização do schema falhar, lança `Error` com mensagem clara para impedir a aplicação de subir sem banco).
+- No boot, chama `createMoviesSchema(db)` dentro de um bloco `try/catch` (estratégia *fail fast*: se a inicialização do schema falhar, lança `Error` com mensagem `Failed to initialize SQLite movies schema: ...` para impedir a aplicação de subir sem banco). O fail-fast fica exclusivo deste arquivo.
 - Exporta também `closeDb()` para encerrar a conexão (`db.close()`), de forma idempotente (verifica `db.open` antes de fechar, evitando erro caso já esteja fechada), facilitando limpeza em testes.
 
-## Schema
+## Schema SQL
 
 ```sql
 CREATE TABLE IF NOT EXISTS movies (
@@ -24,6 +28,7 @@ CREATE TABLE IF NOT EXISTS movies (
 - **Schema alinhado ao CSV**: as colunas (`year`, `title`, `studios`, `producers`, `winner`) refletem diretamente a estrutura do arquivo `data/movielist.csv`, com `winner` armazenado como inteiro (`0`/`1`).
 - **Sem ORM**: queries SQL diretas reduzem dependências e mantêm o código simples e transparente.
 - **Sem migrations**: schema criado no boot via `CREATE TABLE IF NOT EXISTS`.
+- **Módulo de schema separado**: evita que testes isolados importem `src/db.ts` (que instancia o singleton no load do módulo).
 
 ## Carga inicial (`src/csv-loader.ts`)
 - Exporta `loadCsv(db, csvPath?)`, retornando `Promise<LoadCsvResult>` (`{ inserted, skipped, warnings }`), reutilizável no boot da aplicação e em testes com datasets alternativos.
@@ -47,4 +52,5 @@ CREATE TABLE IF NOT EXISTS movies (
 SELECT year, producers FROM movies WHERE winner = 1
 ```
 
+- Sem `ORDER BY` — a ordem das linhas não é garantia de contrato; testes com empates normalizam por `producer` antes do `toEqual`.
 - Os produtores múltiplos são tratados em memória por `parseProducers` / `calculateIntervals` (`src/intervals.ts`), sem agregação SQL.
