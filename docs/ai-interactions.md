@@ -2,6 +2,7 @@
 
 ## Ferramentas utilizadas
 - Cursor AI (Claude Sonnet 4.5)
+- SpecStory (extensão Cursor — histórico automático completo em `.specstory/history/`)
 
 ## Interações
 
@@ -26,6 +27,15 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 **Resposta aceita/rejeitada:** Aceita — setup TypeScript, dependências, configurações, CSV e documentação aplicados.
 **Ajuste manual:** Fornecido caminho do arquivo `Movielist.csv` para cópia em `data/movielist.csv`.
+
+---
+
+### 01/12/2026 — Configuração SpecStory (Rastreabilidade de IA)
+**Prompt:**
+> Documentar adição da extensão SpecStory (Cursor) para salvar automaticamente o histórico de interações com IA em `.specstory/history/` (com `.specstory/`, `.cursorindexingignore` e `.vscode/settings.json` com `cloudSync` desabilitado). Atualizar `docs/stack.md`, `docs/ai-interactions.md` e `README.md`, mantendo `docs/ai-interactions.md` atualizado para consultas rápidas. Não escrever código de aplicação.
+
+**Resposta aceita/rejeitada:** Aceita — documentação atualizada em `docs/stack.md`, `docs/ai-interactions.md` e `README.md`.
+**Ajuste manual:** Instalação da extensão SpecStory e geração dos arquivos `.specstory/`, `.cursorindexingignore` e `.vscode/settings.json` (`specstory.cloudSync.enabled: "never"`).
 
 ---
 

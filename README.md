@@ -16,9 +16,16 @@ npm test       # Executa testes com Jest + ts-jest (--runInBand)
 npm run lint   # Analisa arquivos .ts com ESLint
 ```
 
+## Desenvolvimento
+O projeto utiliza a extensão **SpecStory** (Cursor) para salvar automaticamente o histórico completo de interações com IA em `.specstory/history/`:
+- A sincronização em nuvem está desabilitada em `.vscode/settings.json` (`specstory.cloudSync.enabled: "never"`).
+- A pasta `.specstory/**` é ignorada no indexing automático do Cursor via `.cursorindexingignore` para evitar ruído no contexto.
+- O arquivo `docs/ai-interactions.md` continua sendo mantido como resumo estruturado para consultas rápidas.
+
 ## Estrutura
 - `.cursor/rules/` — regras de contexto para IA
 - `.agents/` — fluxo de desenvolvimento com agentes
+- `.specstory/` — histórico automático de interações com IA (SpecStory)
 - `docs/` — arquitetura, justificativas de stack (`docs/stack.md`) e registro de interações com IA
 - `src/` — código-fonte TypeScript
 - `tests/` — testes de integração

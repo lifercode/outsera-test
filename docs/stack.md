@@ -20,6 +20,9 @@
 ## Lint/Format
 - ESLint + `@typescript-eslint/parser` + `@typescript-eslint/eslint-plugin`
 
+## Ferramentas de Desenvolvimento / Rastreabilidade de IA
+- **SpecStory** (extensão Cursor): salvamento automático do histórico de interações com IA em `.specstory/history/`.
+
 ## Justificativas
 
 ### Arquitetura e dependências
@@ -41,3 +44,8 @@
 - **`start` (`node dist/server.js`)**: executa o build compilado em ambiente de produção sem overhead de transpilação em runtime.
 - **`test` (`jest --runInBand`) + `ts-jest`**: `ts-jest` permite rodar testes escritos em TypeScript nativamente com `testEnvironment: "node"`, e `--runInBand` garante execução sequencial previsível para testes de integração com SQLite em memória.
 - **`lint` (`eslint "**/*.ts"`)**: valida padrões de código e regras de tipagem com `@typescript-eslint`.
+
+### Rastreabilidade de IA (`SpecStory`)
+- **Auditoria de interações**: o SpecStory registra automaticamente o histórico completo de prompts e respostas em `.specstory/history/`, complementando o resumo curado em `docs/ai-interactions.md` para consultas rápidas.
+- **Controle local (`.vscode/settings.json`)**: `specstory.cloudSync.enabled: "never"` mantém o histórico exclusivamente local, sem sincronização em nuvem.
+- **Contexto limpo (`.cursorindexingignore`)**: `.specstory/**` é ignorado no indexing automático do Cursor para evitar ruído nas buscas de contexto, mantendo a possibilidade de referência explícita quando necessário.
