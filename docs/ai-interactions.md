@@ -217,3 +217,13 @@ Crie também .cursor/rules/git-workflow.mdc (alwaysApply: true) com padrão Conv
 
 **Resposta aceita/rejeitada:** Aceita — contrato REST, ADR-007 e stack alinhados.
 **Ajuste manual:** Nenhum.
+
+---
+
+### 01/12/2026 — Node 22+ e pendências de documentação
+**Prompt:**
+> Corrigir versão de Node e pendências de doc: (1) `package.json` com `"engines": { "node": ">=22" }` (better-sqlite3@13.2.0; Node 20 segfault); (2) `docs/instructions.md` e `docs/stack.md` com Node.js 22+; README Setup com Node.js 22+ e npm 10+; (3) `docs/rest-api.md` Content-Type `application/json; charset=utf-8` nas duas menções; (4) newline no fim de `docs/decisions.md`.
+
+**Resposta aceita/rejeitada:** Aceita — engines Node >=22, docs Node 22+/npm 10+, Content-Type com charset, newline e ADR-007 alinhado a Node 22+.
+**Ajuste manual:** Nenhum.
+

@@ -42,7 +42,7 @@
 
 ## ADR-007: Express 5
 **Decisão:** Express 5 (`express@^5.3.0`)
-**Motivo:** Versão estável e default no npm; suporte oficial a Node 18+ alinhado ao runtime do projeto (Node 20+ LTS); API HTTP nível 2 Richardson sem custo de migração em projeto novo
+**Motivo:** Versão estável e default no npm; suporte oficial a Node 18+ alinhado ao runtime do projeto (Node 22+); API HTTP nível 2 Richardson sem custo de migração em projeto novo
 **Breaking changes relevantes para este app:**
 - Remoção de APIs legadas (`app.del`, `req.param`, assinaturas `res.json(obj, status)` / `res.send(status)`)
 - Respostas usam o padrão canônico `res.status(...).json(...)` — já adotado nas rotas

@@ -3,6 +3,11 @@
 API RESTful em Node.js + TypeScript para leitura de indicados/vencedores da categoria Pior Filme do Golden Raspberry Awards.
 
 ## Setup
+
+Pré-requisitos:
+- Node.js 22+
+- npm 10+ (npm 8 falha no install)
+
 ```bash
 npm install
 ```

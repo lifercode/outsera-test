@@ -18,7 +18,7 @@ Consulta os filmes vencedores (`winner = 1`) no SQLite in-memory, calcula os int
 - Path params: nenhum
 - Query params: nenhum
 - Body: nenhum
-- Resposta: `Content-Type: application/json`
+- Resposta: `Content-Type: application/json; charset=utf-8`
 
 ### Contrato de resposta (200)
 
@@ -165,5 +165,5 @@ Qualquer path/método não registrado cai no middleware catch-all.
 - Verbos HTTP corretos (GET para leitura)
 - URIs de recursos (não ações)
 - Status codes: 200 (ok), 404 (não encontrado), 500 (erro interno)
-- Content-Type: application/json
+- Content-Type: application/json; charset=utf-8
 - Sem HATEOAS (nível 2, não 3)

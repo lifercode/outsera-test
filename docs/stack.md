@@ -1,7 +1,7 @@
 # Stack Tecnológica
 
 ## Runtime & Linguagem
-- Node.js 20+ LTS
+- Node.js 22+
 - TypeScript (`strict: true`, `target: ES2022`, `module: commonjs`)
 - `tsx` (execução de TypeScript em desenvolvimento sem passo prévio de compilação)
 
